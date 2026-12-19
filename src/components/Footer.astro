@@ -1,0 +1,48 @@
+---
+import { CLINIC } from "../data/clinic";
+import BrandLogo from "./BrandLogo.astro";
+
+const currentYear = new Date().getFullYear();
+const footerLinks = [
+  { href: "/#layanan", label: "Layanan" },
+  { href: "/#dokter", label: "Dokter" },
+  { href: "/#ulasan", label: "Ulasan" },
+  { href: "/#lokasi", label: "Lokasi" },
+  { href: "/#reservasi", label: "Reservasi" },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <BrandLogo size={34} variant="solid" />
+        <div>
+          <strong>{CLINIC.name}</strong>
+          <span>Izin Operasional: {CLINIC.licenseNumber}</span>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Tautan cepat">
+        {footerLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {currentYear} {CLINIC.name}. Hak Cipta Dilindungi.</p>
+      <a
+        href={CLINIC.footer.creditUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-credit"
+      >
+        <span>{CLINIC.footer.creditLabel}</span>
+        <strong>
+          {CLINIC.footer.creditBrand}<em>{CLINIC.footer.creditTld}</em>
+        </strong>
+      </a>
+    </div>
+  </div>
+</footer>

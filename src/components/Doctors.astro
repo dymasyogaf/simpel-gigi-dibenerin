@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import { DOCTORS } from "../data/doctors";
+---
+
+<section id="dokter" class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Tenaga Medis Berizin SIP</span>
+        <h2 class="section-title">Dokter Gigi &amp; Jadwal Praktik</h2>
+      </div>
+      <p class="section-subtitle">
+        Jadwal praktik dapat berubah pada hari libur nasional. Konfirmasi slot terbaru via WhatsApp sebelum datang.
+      </p>
+    </div>
+
+    <div class="doctors-grid">
+      {DOCTORS.map((doctor) => (
+        <article class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">
+              <Image
+                src={doctor.photo}
+                alt={doctor.name}
+                width={320}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="doctor-meta">
+              <span class="doctor-badge">{doctor.specialty}</span>
+              <h3 class="doctor-name">{doctor.name}</h3>
+              <p class="doctor-sub">{doctor.almaMater}</p>
+              <p class="doctor-sip">{doctor.sip}</p>
+            </div>
+          </div>
+          <dl class="schedule-list">
+            {doctor.schedules.map((slot) => (
+              <div class="schedule-row">
+                <dt>{slot.days}</dt>
+                <dd class={slot.muted ? "muted" : undefined}>{slot.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

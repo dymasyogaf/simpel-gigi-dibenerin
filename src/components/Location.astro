@@ -1,0 +1,98 @@
+---
+import { CLINIC, buildWaUrl } from "../data/clinic";
+
+const directWaUrl = buildWaUrl();
+---
+
+<section id="lokasi" class="section">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-card">
+        <div>
+          <span class="eyebrow">Lokasi &amp; Jam Praktik</span>
+          <h2 class="section-title">
+            Kunjungi {CLINIC.shortName} <span class="nowrap">{CLINIC.subName}</span>
+          </h2>
+
+          <div class="info-list">
+            <div class="info-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <p>
+                {CLINIC.addressLine} <span class="nowrap">{CLINIC.postalArea}</span>
+              </p>
+            </div>
+            <div class="info-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <div class="contact-lines">
+                <a href={CLINIC.phoneHref} class="contact-link">{CLINIC.phoneDisplay}</a>
+                <a
+                  href={directWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                >
+                  WA: {CLINIC.waDisplay}
+                </a>
+              </div>
+            </div>
+            <div class="info-item info-item--hours">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <div class="hours-box">
+                <div class="hours-row">
+                  <span>{CLINIC.hoursLabel.weekday.label}</span>
+                  <strong>{CLINIC.hoursLabel.weekday.time}</strong>
+                </div>
+                <div class="hours-row">
+                  <span>{CLINIC.hoursLabel.sunday.label}</span>
+                  <strong>{CLINIC.hoursLabel.sunday.time}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={CLINIC.mapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-white"
+        >
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+          <span>Buka Petunjuk Arah</span>
+        </a>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          class="map-frame"
+          title={CLINIC.mapsIframeTitle}
+          src={CLINIC.mapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <div class="map-foot">
+          <span>{CLINIC.addressShort}</span>
+          <a
+            href={CLINIC.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link"
+          >
+            Lihat peta lebih besar →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

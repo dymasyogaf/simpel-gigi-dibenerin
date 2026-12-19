@@ -1,0 +1,17 @@
+---
+import { CLINIC, buildWaUrl } from "../data/clinic";
+import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
+
+const fabWaUrl = buildWaUrl(CLINIC.hero.waMessage);
+---
+
+<a
+  href={fabWaUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="wa-fab"
+  aria-label={`Chat WhatsApp ${CLINIC.name}`}
+>
+  <WhatsAppIcon />
+  <span>Chat WA</span>
+</a>

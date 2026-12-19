@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { CLINIC } from "../data/clinic";
+---
+
+<BaseLayout
+  title={`Halaman Tidak Ditemukan — ${CLINIC.name}`}
+  description={`Halaman yang Anda cari tidak tersedia di ${CLINIC.name}.`}
+>
+  <Header />
+  <main class="not-found">
+    <div class="container not-found-inner">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="section-title">Halaman Tidak Ditemukan</h1>
+      <p class="section-subtitle">
+        Tautan yang Anda buka mungkin sudah dipindahkan atau salah ketik. Kembali ke halaman utama untuk melihat layanan, jadwal dokter, dan reservasi WhatsApp.
+      </p>
+      <a href="/" class="btn btn-primary">Kembali ke Beranda</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
