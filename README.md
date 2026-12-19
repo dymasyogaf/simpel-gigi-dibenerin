@@ -8,7 +8,6 @@ Proyek ini adalah **template landing page 1-page mobile-first** berbasis **Astro
 klinik-gigi-1page/
 ├── astro.config.mjs                # Konfigurasi Astro (static + @astrojs/sitemap)
 ├── wrangler.jsonc                  # Konfigurasi Cloudflare Workers Static Assets
-├── PANDUAN-PRODUKSI.md             # Panduan lengkap demo → produksi & deploy Cloudflare
 ├── package.json
 ├── tsconfig.json
 ├── public/
@@ -60,6 +59,9 @@ npm run preview  # Preview hasil build produksi secara lokal
 
 ## 3. Kustomisasi & Deploy Produksi
 
-   Domain demo saat ini dikonfigurasi ke `https://simpel-gigi.dibenerin.com` (`astro.config.mjs`) dengan target deploy Cloudflare Workers Static Assets (`wrangler.jsonc`).
+Domain demo saat ini dikonfigurasi ke `https://simpel-gigi.dibenerin.com` (`astro.config.mjs`) dengan target deploy Cloudflare Workers Static Assets (`wrangler.jsonc`).
 
-    Untuk panduan lengkap langkah demi langkah (kustomisasi klien baru, checklist demo → produksi, verifikasi lokal, dan deploy ke Cloudflare), lihat **[PANDUAN-PRODUKSI.md](./PANDUAN-PRODUKSI.md)**.
+Untuk menyesuaikan template ke klien baru, perbarui:
+- `astro.config.mjs` (`site`) dan `wrangler.jsonc` (`name`, `routes`)
+- `src/data/clinic.ts` (ubah `isDemoMode: false` saat rilis produksi, kontak, jam buka, WA, Google Maps)
+- `src/data/services.ts`, `src/data/doctors.ts`, `src/data/reviews.ts`, serta aset di `src/assets/images/` dan `public/`
