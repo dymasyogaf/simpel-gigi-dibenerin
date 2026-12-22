@@ -1,26 +1,131 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
-import Doctors from "../components/Doctors.astro";
-import ReviewsCarousel from "../components/ReviewsCarousel.astro";
+import HeroOnePage from "../components/react/HeroOnePage";
+import ServicesOnePage from "../components/react/ServicesOnePage";
+import DoctorsOnePage from "../components/react/DoctorsOnePage";
+import TestimonialSpotlight from "../components/react/TestimonialSpotlight";
 import Location from "../components/Location.astro";
-import QuickBookingForm from "../components/QuickBookingForm.astro";
+import QuickBookingOnePage from "../components/react/QuickBookingOnePage";
 import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
+
+import { CLINIC, buildWaUrl } from "../data/clinic";
+import { SERVICES } from "../data/services";
+import { DOCTORS } from "../data/doctors";
+
+import hero1Img from "../assets/images/dentora-hero-1.jpg";
+import hero2Img from "../assets/images/dentora-hero-2.jpg";
+import suiteImg from "../assets/images/dentora-suite.jpg";
+import patientImg from "../assets/images/dentora-patient.jpg";
+import reviewFemaleImg from "../assets/images/dentora-review-female.jpg";
+import reviewMaleImg from "../assets/images/dentora-review-male.jpg";
+
+const heroSlides = [
+  {
+    id: "care",
+    image: hero1Img.src,
+    alt: CLINIC.hero.photoAlt,
+    headline: "Perawatan Gigi Nyaman & Modern",
+    subline: CLINIC.hero.lead,
+    cardTitle: "Estimasi biaya jelas sejak awal.",
+  },
+  {
+    id: "smile",
+    image: hero2Img.src,
+    alt: "Pasien tersenyum cerah di klinik modern Sentosa Dental Care",
+    headline: "Reservasi Cepat Langsung via WA",
+    subline:
+      "Tanpa daftar akun atau aplikasi tambahan. Pilih layanan & dokter pilihan Anda, lalu konfirmasi jadwal langsung bersama admin.",
+    cardTitle: "Konfirmasi jadwal cepat & ramah.",
+  },
+];
+
+const chipLabelMap: Record<string, string> = {
+  konsultasi: "Konsultasi",
+  scaling: "Scaling",
+  tambal: "Tambal Estetik",
+  bleaching: "Bleaching",
+  behel: "Behel",
+  bungsu: "Gigi Bungsu",
+};
+
+const heroChips = SERVICES.map((s) => ({
+  id: s.id,
+  label: chipLabelMap[s.id] ?? s.name,
+}));
+
+const serviceData = SERVICES.map((s) => ({
+  id: s.id,
+  name: s.name,
+  description: s.description,
+  duration: s.duration,
+  priceDisplay: s.priceDisplay,
+  priceShort: s.priceShort,
+  value: s.value,
+}));
+
+const doctorData = DOCTORS.map((d) => ({
+  name: d.name,
+  specialty: d.specialty,
+  almaMater: d.almaMater,
+  sip: d.sip,
+  photo: d.photo.src,
+  schedules: d.schedules,
+}));
+
+const scheduleChips = CLINIC.booking.scheduleChips.map((c) => ({
+  label: c.label,
+  value: c.value,
+}));
 ---
 
 <BaseLayout>
-  <Header />
-  <main id="beranda">
-    <Hero />
-    <Services />
-    <Doctors />
-    <ReviewsCarousel />
+  <main>
+    <HeroOnePage
+      client:load
+      shortName={CLINIC.shortName}
+      city={CLINIC.city}
+      ratingScore={CLINIC.rating.split(" ")[0]}
+      reviewCount={CLINIC.reviewCount}
+      thumbImage={suiteImg.src}
+      waHref={buildWaUrl(CLINIC.hero.waMessage)}
+      slides={heroSlides}
+      chips={heroChips}
+      hoursRule={CLINIC.hoursRule}
+    />
+
+    <ServicesOnePage
+      client:visible
+      services={serviceData}
+      patientPhoto={patientImg.src}
+      licenseNumber={CLINIC.licenseNumber}
+    />
+
+    <DoctorsOnePage
+      client:visible
+      doctors={doctorData}
+    />
+
+    <TestimonialSpotlight
+      client:visible
+      femalePhoto={reviewFemaleImg.src}
+      malePhoto={reviewMaleImg.src}
+      patientAltPhoto={patientImg.src}
+    />
+
     <Location />
-    <QuickBookingForm />
+
+    <QuickBookingOnePage
+      client:visible
+      clinicName={CLINIC.name}
+      waNumber={CLINIC.waNumber}
+      services={serviceData}
+      doctors={doctorData.map((d) => ({ name: d.name, specialty: d.specialty }))}
+      scheduleChips={scheduleChips}
+      points={[...CLINIC.booking.points]}
+    />
   </main>
+
   <Footer />
   <WhatsAppFab />
 </BaseLayout>

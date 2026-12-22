@@ -2,16 +2,16 @@
 import { CLINIC, buildWaUrl } from "../data/clinic";
 import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
 
-const fabWaUrl = buildWaUrl(CLINIC.hero.waMessage);
+const waHref = buildWaUrl(CLINIC.hero.waMessage);
 ---
 
 <a
-  href={fabWaUrl}
+  href={waHref}
   target="_blank"
   rel="noopener noreferrer"
-  class="wa-fab"
-  aria-label={`Chat WhatsApp ${CLINIC.name}`}
+  aria-label="Chat Admin via WhatsApp"
+  class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-aqua text-white h-12 w-12 sm:h-auto sm:w-auto sm:pl-3.5 sm:pr-4 sm:py-3 shadow-[0_14px_30px_-10px_rgba(13,20,24,0.45)] transition hover:scale-105"
 >
-  <WhatsAppIcon />
-  <span>Chat WA</span>
+  <WhatsAppIcon class="w-5 h-5 text-[#25D366]" />
+  <span class="hidden sm:inline font-display font-semibold text-xs">Chat Admin</span>
 </a>

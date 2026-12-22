@@ -1,24 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { CLINIC } from "../data/clinic";
 ---
 
-<BaseLayout
-  title={`Halaman Tidak Ditemukan — ${CLINIC.name}`}
-  description={`Halaman yang Anda cari tidak tersedia di ${CLINIC.name}.`}
->
-  <Header />
-  <main class="not-found">
-    <div class="container not-found-inner">
-      <span class="eyebrow">Error 404</span>
-      <h1 class="section-title">Halaman Tidak Ditemukan</h1>
-      <p class="section-subtitle">
-        Tautan yang Anda buka mungkin sudah dipindahkan atau salah ketik. Kembali ke halaman utama untuk melihat layanan, jadwal dokter, dan reservasi WhatsApp.
+<BaseLayout title="Halaman Tidak Ditemukan — Sentosa Dental Care" noindex={true}>
+  <main class="min-h-[70vh] flex items-center justify-center px-6 py-20 text-center">
+    <div class="max-w-md space-y-5">
+      <p class="font-display font-bold text-6xl text-aqua tracking-tight">404</p>
+      <h1 class="font-display font-bold text-2xl sm:text-3xl text-ink">
+        Halaman Tidak Ditemukan
+      </h1>
+      <p class="text-sm text-muted leading-relaxed">
+        Tautan yang Anda buka sudah dipindahkan atau tidak tersedia. Kembali ke beranda untuk melihat layanan &amp; reservasi cepat.
       </p>
-      <a href="/" class="btn btn-primary">Kembali ke Beranda</a>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-full bg-aqua hover:bg-aqua-dark text-white font-display font-semibold text-sm px-6 py-3 transition shadow-aqua-glow"
+      >
+        Kembali ke Beranda
+      </a>
     </div>
   </main>
-  <Footer />
 </BaseLayout>

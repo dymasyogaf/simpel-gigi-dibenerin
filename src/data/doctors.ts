@@ -1,8 +1,8 @@
 import type { ImageMetadata } from "astro";
-import drAnisa from "../assets/images/dr-anisa.jpg";
-import drBudi from "../assets/images/dr-budi.jpg";
-import drClara from "../assets/images/dr-clara.jpg";
-import drDimas from "../assets/images/dr-dimas.jpg";
+import drAnisa from "../assets/images/spa-dr-anisa.jpg";
+import drBudi from "../assets/images/spa-dr-budi.jpg";
+import drClara from "../assets/images/spa-dr-clara.jpg";
+import drDimas from "../assets/images/spa-dr-dimas.jpg";
 
 export interface DoctorSchedule {
   days: string;

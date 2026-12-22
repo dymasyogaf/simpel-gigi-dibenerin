@@ -1,97 +1,81 @@
 ---
 import { CLINIC, buildWaUrl } from "../data/clinic";
+import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
 
-const directWaUrl = buildWaUrl();
+const waHref = buildWaUrl(CLINIC.hero.waMessage);
 ---
 
-<section id="lokasi" class="section">
-  <div class="container">
-    <div class="location-grid">
-      <div class="location-card">
-        <div>
-          <span class="eyebrow">Lokasi &amp; Jam Praktik</span>
-          <h2 class="section-title">
-            Kunjungi {CLINIC.shortName} <span class="nowrap">{CLINIC.subName}</span>
+<section id="lokasi" class="scroll-mt-12 bg-canvas pt-16 sm:pt-20 pb-4">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="rounded-[28px] overflow-hidden bg-surface grid lg:grid-cols-12">
+      <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <p class="text-xs font-display font-semibold uppercase tracking-[0.14em] text-aqua-dark">
+            Lokasi &amp; Jam Praktik
+          </p>
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl text-ink leading-tight">
+            {CLINIC.name}
           </h2>
-
-          <div class="info-list">
-            <div class="info-item">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <p>
-                {CLINIC.addressLine} <span class="nowrap">{CLINIC.postalArea}</span>
-              </p>
-            </div>
-            <div class="info-item">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <div class="contact-lines">
-                <a href={CLINIC.phoneHref} class="contact-link">{CLINIC.phoneDisplay}</a>
-                <a
-                  href={directWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-link"
-                >
-                  WA: {CLINIC.waDisplay}
-                </a>
-              </div>
-            </div>
-            <div class="info-item info-item--hours">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <div class="hours-box">
-                <div class="hours-row">
-                  <span>{CLINIC.hoursLabel.weekday.label}</span>
-                  <strong>{CLINIC.hoursLabel.weekday.time}</strong>
-                </div>
-                <div class="hours-row">
-                  <span>{CLINIC.hoursLabel.sunday.label}</span>
-                  <strong>{CLINIC.hoursLabel.sunday.time}</strong>
-                </div>
-              </div>
-            </div>
+          <p class="text-sm text-muted leading-relaxed">
+            {CLINIC.addressLine} {CLINIC.postalArea}
+          </p>
+          <div class="pt-1 text-sm font-medium text-ink tabular-nums">
+            <p class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs text-muted font-normal">
+                <WhatsAppIcon class="w-3.5 h-3.5 text-aqua" />
+                WhatsApp
+              </span>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whitespace-nowrap hover:text-aqua transition"
+              >
+                {CLINIC.waDisplay}
+              </a>
+            </p>
           </div>
         </div>
 
-        <a
-          href={CLINIC.mapsDirectionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-white"
-        >
-          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="3 11 22 2 13 21 11 13 3 11" />
-          </svg>
-          <span>Buka Petunjuk Arah</span>
-        </a>
-      </div>
+        <div class="space-y-2 text-xs sm:text-sm border-t border-hairline pt-4">
+          <div class="flex justify-between gap-4">
+            <span class="text-muted">{CLINIC.hoursLabel.weekday.label}</span>
+            <span class="font-semibold text-ink tabular-nums whitespace-nowrap">{CLINIC.hoursLabel.weekday.time}</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-muted">{CLINIC.hoursLabel.sunday.label}</span>
+            <span class="font-semibold text-ink tabular-nums whitespace-nowrap">{CLINIC.hoursLabel.sunday.time}</span>
+          </div>
+        </div>
 
-      <div class="map-card">
-        <iframe
-          class="map-frame"
-          title={CLINIC.mapsIframeTitle}
-          src={CLINIC.mapsEmbedUrl}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-        <div class="map-foot">
-          <span>{CLINIC.addressShort}</span>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+          <a
+            href={CLINIC.mapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-ink hover:bg-aqua text-white font-display font-semibold text-xs px-5 py-2.5 transition whitespace-nowrap"
+          >
+            Petunjuk Arah
+          </a>
           <a
             href={CLINIC.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="map-link"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-white border border-hairline hover:border-aqua text-ink font-display font-semibold text-xs px-5 py-2.5 transition whitespace-nowrap"
           >
-            Lihat peta lebih besar →
+            Google Maps
           </a>
         </div>
+      </div>
+
+      <div class="lg:col-span-7 min-h-[280px] sm:min-h-[340px] bg-hairline/40">
+        <iframe
+          title={CLINIC.mapsIframeTitle}
+          src={CLINIC.mapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="block h-full w-full min-h-[280px] sm:min-h-[340px] border-0 dentora-map-filter"
+        ></iframe>
       </div>
     </div>
   </div>

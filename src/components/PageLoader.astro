@@ -1,0 +1,135 @@
+---
+import { CLINIC } from "../data/clinic";
+import { BRAND_TOOTH_PATH } from "../data/navigation";
+---
+
+<!-- Minimal GPU-Composited Loader (transform + opacity only) -->
+<div
+  id="pageLoader"
+  aria-hidden="true"
+  class="page-loader fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center px-6"
+>
+  <div class="loader-content flex flex-col items-center gap-6">
+    <div class="relative flex items-center justify-center">
+      <span class="loader-ring absolute h-16 w-16 rounded-full border border-aqua/30"></span>
+      <span class="loader-ring loader-ring-delay absolute h-16 w-16 rounded-full border border-aqua/18"></span>
+      <div class="relative h-12 w-12 rounded-full bg-aqua flex items-center justify-center shadow-[0_14px_30px_-10px_rgba(30,154,176,0.5)]">
+        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">
+          <path d={BRAND_TOOTH_PATH} fill="#FFFFFF" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="text-center leading-none">
+      <p class="font-display font-extrabold text-[22px] tracking-[-0.03em] text-ink">
+        {CLINIC.shortName}
+      </p>
+      <p class="text-[10px] font-display font-semibold uppercase tracking-[0.26em] text-subtle mt-1.5">
+        {CLINIC.subName}
+      </p>
+    </div>
+
+    <div class="w-40 h-[2px] rounded-full bg-surface overflow-hidden">
+      <div id="loaderBarFill" class="loader-bar-fill h-full w-full rounded-full"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .page-loader {
+    opacity: 1;
+    visibility: visible;
+    will-change: opacity, transform;
+    transform: translateZ(0) scale(1);
+    transition:
+      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .page-loader.is-done {
+    opacity: 0;
+    transform: translateZ(0) scale(1.012);
+    pointer-events: none;
+  }
+  .page-loader.is-hidden {
+    visibility: hidden;
+    display: none;
+  }
+  .loader-ring {
+    will-change: transform, opacity;
+    transform: translateZ(0) scale(0.84);
+    animation: loaderPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .loader-ring-delay {
+    animation-delay: 0.42s;
+  }
+  .page-loader.is-done .loader-ring {
+    animation-play-state: paused;
+  }
+  .loader-bar-fill {
+    background: linear-gradient(90deg, #1e9ab0 0%, #35b2c6 60%, #1e9ab0 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    animation: loaderBarSweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .loader-bar-fill.is-complete {
+    animation: none;
+    transform: scaleX(1);
+    transition: transform 0.16s ease-out;
+  }
+  @keyframes loaderPulse {
+    0% { transform: translateZ(0) scale(0.84); opacity: 0.65; }
+    100% { transform: translateZ(0) scale(1.42); opacity: 0; }
+  }
+  @keyframes loaderBarSweep {
+    0% { transform: scaleX(0.08); }
+    100% { transform: scaleX(0.88); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-ring { animation: none; opacity: 0; }
+    .loader-bar-fill { animation: none; transform: scaleX(1); }
+    .page-loader { transition-duration: 0.12s; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const loader = document.getElementById("pageLoader");
+    const barFill = document.getElementById("loaderBarFill");
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dismissed = false;
+
+    function dismiss() {
+      if (dismissed || !loader) return;
+      dismissed = true;
+      barFill?.classList.add("is-complete");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            loader.classList.add("is-done");
+            window.setTimeout(() => loader.classList.add("is-hidden"), prefersReduced ? 140 : 420);
+          }, prefersReduced ? 0 : 120);
+        });
+      });
+    }
+
+    const start = performance.now();
+    const minMs = prefersReduced ? 0 : 460;
+    const schedule = () => window.setTimeout(dismiss, Math.max(0, minMs - (performance.now() - start)));
+
+    if (document.readyState === "interactive" || document.readyState === "complete") {
+      schedule();
+    } else {
+      document.addEventListener("DOMContentLoaded", schedule, { once: true });
+      window.setTimeout(dismiss, 850);
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        dismissed = true;
+        loader?.classList.add("is-done", "is-hidden");
+      }
+    });
+  })();
+</script>

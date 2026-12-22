@@ -6,14 +6,10 @@ export const CLINIC = {
   subName: "Dental Care",
   city: "Sleman, Yogyakarta",
   addressShort: "Jl. Kaliurang KM 7,5, Sleman, Yogyakarta",
-  addressCaption: "Jl. Kaliurang KM 7,5 · Sleman",
   addressLine: "Jl. Kaliurang KM 7,5 No. 48, Condongcatur, Depok, Sleman,",
   postalArea: "DIY 55281",
-  phoneDisplay: "(0274) 884-2910",
-  phoneHref: "tel:+622748842910",
   waNumber: "6289661209500",
   waDisplay: "+62 896-6120-9500",
-  timezone: "Asia/Jakarta",
   hoursLabel: {
     weekday: { label: "Senin – Sabtu", time: "09.00 – 21.00 WIB", short: "Sen–Sab 09.00–21.00 WIB" },
     sunday: { label: "Minggu", time: "10.00 – 16.00 WIB", short: "Minggu 10.00–16.00 WIB" },
@@ -39,14 +35,14 @@ export const CLINIC = {
       "Klinik gigi modern di Jl. Kaliurang KM 7,5 Sleman, Yogyakarta. Cek daftar layanan & estimasi biaya, jadwal 4 dokter, lokasi Google Maps, dan reservasi langsung via WhatsApp.",
     ogTitle: "Sentosa Dental Care — Sleman, Yogyakarta",
     ogDescription:
-      "Layanan perawatan gigi nyaman & transparan di Jl. Kaliurang KM 7,5 Sleman. Booking slot dokter langsung lewat WhatsApp.",
+      "Layanan perawatan gigi nyaman & transparan di Jl. Kaliurang KM 7,5 Sleman. Booking jadwal langsung lewat WhatsApp.",
     twitterDescription:
       "Cek layanan, estimasi biaya, jadwal dokter, lokasi Google Maps, dan reservasi cepat via WhatsApp.",
     ogImage: "/og-image.jpg",
-    themeColor: "#0F766E",
+    themeColor: "#1E9AB0",
   },
   hero: {
-    lead: "Sentosa Dental Care menghadirkan layanan dokter gigi spesialis dengan estimasi biaya transparan dan booking slot cepat langsung via WhatsApp tanpa antre lama.",
+    lead: "Sentosa Dental Care menghadirkan layanan dokter gigi spesialis dengan estimasi biaya transparan dan reservasi cepat langsung via WhatsApp tanpa antre lama.",
     waMessage:
       "Halo Sentosa Dental Care, saya ingin tanya jadwal dan reservasi kunjungan.",
     photoAlt: "Ruang perawatan gigi modern Sentosa Dental Care Sleman",
@@ -66,6 +62,7 @@ export const CLINIC = {
   },
   footer: {
     creditUrl: "https://dibenerin.com",
+    packagesUrl: "https://dibenerin.com/layanan/pembuatan-website/",
     creditLabel: "Demo 1-Page oleh",
     creditBrand: "dibenerin",
     creditTld: ".com",
