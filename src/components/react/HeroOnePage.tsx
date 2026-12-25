@@ -61,10 +61,15 @@ export default function HeroOnePage({
   const [statusLabel, setStatusLabel] = useState("Klinik Buka · Hari Ini");
 
   useEffect(() => {
-    const now = new Date();
-    const day = now.getDay();
-    const hour = now.getHours();
-    const isSunday = day === 0;
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Jakarta",
+      weekday: "short",
+      hour: "numeric",
+      hour12: false,
+    }).formatToParts(new Date());
+    const weekday = parts.find((p) => p.type === "weekday")?.value;
+    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
+    const isSunday = weekday === "Sun";
     const isOpen = isSunday
       ? hour >= hoursRule.sundayOpen && hour < hoursRule.sundayClose
       : hour >= hoursRule.weekdayOpen && hour < hoursRule.weekdayClose;

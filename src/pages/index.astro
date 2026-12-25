@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroOnePage from "../components/react/HeroOnePage";
 import ServicesOnePage from "../components/react/ServicesOnePage";
@@ -20,10 +21,32 @@ import patientImg from "../assets/images/dentora-patient.jpg";
 import reviewFemaleImg from "../assets/images/dentora-review-female.jpg";
 import reviewMaleImg from "../assets/images/dentora-review-male.jpg";
 
+const [
+  hero1Opt,
+  hero2Opt,
+  suiteOpt,
+  patientOpt,
+  reviewFemaleOpt,
+  reviewMaleOpt,
+  doctorOpts,
+] = await Promise.all([
+  getImage({ src: hero1Img, width: 1440, format: "webp", quality: 82 }),
+  getImage({ src: hero2Img, width: 1440, format: "webp", quality: 82 }),
+  getImage({ src: suiteImg, width: 1200, format: "webp", quality: 82 }),
+  getImage({ src: patientImg, width: 960, format: "webp", quality: 82 }),
+  getImage({ src: reviewFemaleImg, width: 720, format: "webp", quality: 82 }),
+  getImage({ src: reviewMaleImg, width: 720, format: "webp", quality: 82 }),
+  Promise.all(
+    DOCTORS.map((d) =>
+      getImage({ src: d.photo, width: 640, format: "webp", quality: 82 })
+    )
+  ),
+]);
+
 const heroSlides = [
   {
     id: "care",
-    image: hero1Img.src,
+    image: hero1Opt.src,
     alt: CLINIC.hero.photoAlt,
     headline: "Perawatan Gigi Nyaman & Modern",
     subline: CLINIC.hero.lead,
@@ -31,7 +54,7 @@ const heroSlides = [
   },
   {
     id: "smile",
-    image: hero2Img.src,
+    image: hero2Opt.src,
     alt: "Pasien tersenyum cerah di klinik modern Sentosa Dental Care",
     headline: "Reservasi Cepat Langsung via WA",
     subline:
@@ -64,12 +87,12 @@ const serviceData = SERVICES.map((s) => ({
   value: s.value,
 }));
 
-const doctorData = DOCTORS.map((d) => ({
+const doctorData = DOCTORS.map((d, i) => ({
   name: d.name,
   specialty: d.specialty,
   almaMater: d.almaMater,
   sip: d.sip,
-  photo: d.photo.src,
+  photo: doctorOpts[i].src,
   schedules: d.schedules,
 }));
 
@@ -87,7 +110,7 @@ const scheduleChips = CLINIC.booking.scheduleChips.map((c) => ({
       city={CLINIC.city}
       ratingScore={CLINIC.rating.split(" ")[0]}
       reviewCount={CLINIC.reviewCount}
-      thumbImage={suiteImg.src}
+      thumbImage={suiteOpt.src}
       waHref={buildWaUrl(CLINIC.hero.waMessage)}
       slides={heroSlides}
       chips={heroChips}
@@ -97,7 +120,7 @@ const scheduleChips = CLINIC.booking.scheduleChips.map((c) => ({
     <ServicesOnePage
       client:visible
       services={serviceData}
-      patientPhoto={patientImg.src}
+      patientPhoto={patientOpt.src}
       licenseNumber={CLINIC.licenseNumber}
     />
 
@@ -108,15 +131,15 @@ const scheduleChips = CLINIC.booking.scheduleChips.map((c) => ({
 
     <TestimonialSpotlight
       client:visible
-      femalePhoto={reviewFemaleImg.src}
-      malePhoto={reviewMaleImg.src}
-      patientAltPhoto={patientImg.src}
+      femalePhoto={reviewFemaleOpt.src}
+      malePhoto={reviewMaleOpt.src}
+      patientAltPhoto={patientOpt.src}
     />
 
     <Location />
 
     <QuickBookingOnePage
-      client:visible
+      client:idle
       clinicName={CLINIC.name}
       waNumber={CLINIC.waNumber}
       services={serviceData}

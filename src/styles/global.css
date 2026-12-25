@@ -76,9 +76,6 @@
   box-shadow: 0 14px 32px -10px rgba(30, 154, 176, 0.55);
 }
 
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

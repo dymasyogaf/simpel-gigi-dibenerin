@@ -108,14 +108,14 @@ import { BRAND_TOOTH_PATH } from "../data/navigation";
         requestAnimationFrame(() => {
           window.setTimeout(() => {
             loader.classList.add("is-done");
-            window.setTimeout(() => loader.classList.add("is-hidden"), prefersReduced ? 140 : 420);
-          }, prefersReduced ? 0 : 120);
+            window.setTimeout(() => loader.classList.add("is-hidden"), prefersReduced ? 100 : 280);
+          }, prefersReduced ? 0 : 40);
         });
       });
     }
 
     const start = performance.now();
-    const minMs = prefersReduced ? 0 : 460;
+    const minMs = prefersReduced ? 0 : 120;
     const schedule = () => window.setTimeout(dismiss, Math.max(0, minMs - (performance.now() - start)));
 
     if (document.readyState === "interactive" || document.readyState === "complete") {
